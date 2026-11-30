@@ -10,11 +10,18 @@ info:
     probe returned 200).
   version: v9.2
 servers:
-  - url: "https://login.microsoftonline.com/{DYNAMICS_TENANT_ID}"
+  - url: "{DYNAMICS_ENDPOINT}/identity/{DYNAMICS_TENANT_ID}"
     description: >
-      Azure AD authority. Host for the OAuth 2.0 client-credentials token request
-      ONLY. The tenant id is read from the DYNAMICS_TENANT_ID environment variable.
+      Authority for the OAuth 2.0 client-credentials token request ONLY: the
+      DYNAMICS_ENDPOINT base URL followed by /identity/ and the tenant id read
+      from the DYNAMICS_TENANT_ID environment variable. Live probe:
+      POST {DYNAMICS_ENDPOINT}/identity/{tenant}/oauth2/v2.0/token returns 200;
+      login.microsoftonline.com is NOT called, and
+      {DYNAMICS_ENDPOINT}/oauth2/v2.0/token returns 401 with a WWW-Authenticate
+      header pointing at the /identity/ path.
     variables:
+      DYNAMICS_ENDPOINT:
+        default: https://your-org.crm4.dynamics.com
       DYNAMICS_TENANT_ID:
         default: 00000000-0000-0000-0000-000000000000
   - url: "{DYNAMICS_ENDPOINT}"
@@ -32,7 +39,7 @@ paths:
       operationId: acquireToken
       summary: Azure AD OAuth 2.0 client-credentials token request
       description: >
-        Server is the login.microsoftonline.com authority with DYNAMICS_TENANT_ID
+        Server is the DYNAMICS_ENDPOINT /identity/ authority with DYNAMICS_TENANT_ID
         in the path. The flow issues no refresh token; a fresh token is acquired
         on every fetch(get_stored) call.
       security: []

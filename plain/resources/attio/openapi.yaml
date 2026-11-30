@@ -9,10 +9,13 @@ info:
     query returns only live records and a deleted record is simply absent.
   version: v2
 servers:
-  - url: https://api.attio.com/v2
+  - url: "{ATTIO_BASE_URL}/v2"
     description: >
-      The only environment. Every call goes here; there is no sandbox host and no
-      per-workspace base URL.
+      The API base URL, read from the ATTIO_BASE_URL environment variable; every
+      call goes to this base URL followed by /v2.
+    variables:
+      ATTIO_BASE_URL:
+        default: https://your-attio-host.example
 paths:
   /objects/people/records/query:
     post:
