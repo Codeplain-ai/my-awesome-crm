@@ -20,8 +20,10 @@ description: "Attio Integration plug-in for the CRM backend."
 
 # fetch-entry-point
 :AttioIntegration: exposes a `fetch(get_stored)` entry point.
-- It reads the required environment variable `ATTIO_ACCESS_TOKEN`.
-- It raises `RuntimeError` naming the environment variable key `ATTIO_ACCESS_TOKEN` when it is missing or empty.
+- It reads the following required environment variables:
+  - `ATTIO_BASE_URL` - the API base URL without `/v2`
+  - `ATTIO_ACCESS_TOKEN`
+- It raises `RuntimeError` naming any environment variable key that is missing or empty (e.g. `ATTIO_ACCESS_TOKEN`).
 - It follows :AttioRestAPI: to authenticate, read every page of people, map every record with :AttioContactMapping:, and return the mapped :Contact: data dicts.
 - It applies no filter, so it returns every person the query returns; a person deleted in Attio is absent and yields no record.
 

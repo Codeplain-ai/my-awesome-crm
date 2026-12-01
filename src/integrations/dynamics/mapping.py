@@ -1,52 +1,71 @@
-from typing import Any, Dict
+from __future__ import annotations
 
-def map_contact(record: Dict[str, Any]) -> Dict[str, Any]:
-    """Pure transformation from Dynamics 365 contact to conventional contact shape.
+from collections.abc import Mapping
+from typing import Any
 
-    Follows the rules in contact-mapping.md.
-    """
-    # 1. external_id
-    external_id = record.get("contactid")
+_PROVIDER_ID = "dynamics"
+_CONSUMED_FIELDS = {
+    "contactid",
+    "fullname",
+    "firstname",
+    "lastname",
+    "emailaddress1",
+    "jobtitle",
+    "parentcustomerid_account",
+}
 
-    # 2. full_name derivation
-    fullname = (record.get("fullname") or "").strip()
-    if not fullname:
-        first = (record.get("firstname") or "").strip()
-        last = (record.get("lastname") or "").strip()
-        fullname = f"{first} {last}".strip()
-    
-    # 3. primary_email
-    email = record.get("emailaddress1")
-    primary_email = email.strip().lower() if email else None
 
-    # 4. job_title
-    job_title = record.get("jobtitle") or None
+def _string_value(value: Any) -> str | None:
+    """Return a non-blank string without changing its surrounding whitespace."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    return value
 
-    # 5. company_name (from expanded parent account)
-    parent_account = record.get("parentcustomerid_account")
-    company_name = None
-    if isinstance(parent_account, dict):
-        company_name = parent_account.get("name") or None
 
-    # 6. custom_fields
-    consumed_keys = {
-        "contactid", "fullname", "firstname", "lastname", 
-        "emailaddress1", "jobtitle", "parentcustomerid_account"
+def _trimmed_string(value: Any) -> str | None:
+    result = _string_value(value)
+    return result.strip() if result is not None else None
+
+
+def map_contact(record: Any) -> dict[str, Any]:
+    """Map a Dynamics contact record into the common contact representation."""
+    source: Mapping[str, Any] = record if isinstance(record, Mapping) else {}
+
+    full_name = _trimmed_string(source.get("fullname"))
+    if full_name is None:
+        first_name = _trimmed_string(source.get("firstname"))
+        last_name = _trimmed_string(source.get("lastname"))
+        full_name = " ".join(
+            part for part in (first_name, last_name) if part is not None
+        )
+
+    email = _trimmed_string(source.get("emailaddress1"))
+    if email is not None:
+        email = email.lower()
+
+    job_title = _string_value(source.get("jobtitle"))
+
+    account = source.get("parentcustomerid_account")
+    company_name = (
+        _trimmed_string(account.get("name"))
+        if isinstance(account, Mapping)
+        else None
+    )
+
+    custom_fields = {
+        key: value
+        for key, value in source.items()
+        if isinstance(key, str)
+        and key.casefold() not in _CONSUMED_FIELDS
+        and "@odata" not in key.casefold()
     }
-    custom_fields = {}
-    for key, value in record.items():
-        if key in consumed_keys:
-            continue
-        if key.startswith("@odata.") or "@" in key:
-            continue
-        custom_fields[key] = value
 
     return {
-        "provider_id": "dynamics",
-        "external_id": external_id,
-        "full_name": fullname,
-        "primary_email": primary_email,
+        "provider_id": _PROVIDER_ID,
+        "external_id": source.get("contactid"),
+        "full_name": full_name,
+        "primary_email": email,
         "job_title": job_title,
         "company_name": company_name,
-        "custom_fields": custom_fields
+        "custom_fields": custom_fields,
     }

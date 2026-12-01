@@ -10,8 +10,12 @@ info:
     /crm/v3 was probed and returns 200).
   version: v3
 servers:
-  - url: https://api.hubapi.com
-    description: Fixed API host; there is no per-portal base URL.
+  - url: "{HUBSPOT_BASE_URL}"
+    description: >
+      The API base URL, read from the HUBSPOT_BASE_URL environment variable.
+    variables:
+      HUBSPOT_BASE_URL:
+        default: https://your-hubspot-host.example
 paths:
   /crm/v3/objects/contacts:
     get:
