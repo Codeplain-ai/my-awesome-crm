@@ -2,7 +2,7 @@
 .pytest_cache
 __pycache__
 .tmp
-.env
+.env*
 codeplain.log
 crm.db
 dist
