@@ -64,7 +64,7 @@ salesforce frontmatter exactly. Template:
 
 ```yaml
 ---
-import:
+imports:
   - crm_common
   - integration_testing
 description: "<Provider> Integration plug-in for the CRM backend."
