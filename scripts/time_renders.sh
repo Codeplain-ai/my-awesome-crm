@@ -100,7 +100,7 @@ trap cleanup EXIT
 trap 'echo; echo "Interrupted - stopping renders."; exit 130' INT TERM
 
 succeeded() {
-    grep -qE "Render of module $1 completed successfully|rendering succeeded|rendering complete" \
+    grep -qE "(Render|Regeneration) of module $1 completed successfully|rendering succeeded|rendering complete" \
         "$PLAIN_DIR/codeplain.$1.log" 2>/dev/null
 }
 

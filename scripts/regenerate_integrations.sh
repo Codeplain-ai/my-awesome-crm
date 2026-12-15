@@ -50,11 +50,11 @@ if [ "${1:-}" = "--after-renders" ]; then
     RENDERED=("$@")
 
     succeeded() {
-        grep -qE "Render of module $1 completed successfully|rendering succeeded|rendering complete" \
+        grep -qE "(Render|Regeneration) of module $1 completed successfully|rendering succeeded|rendering complete" \
             "$PLAIN_DIR/codeplain.$1.log" 2>/dev/null
     }
     failed() {
-        grep -qE "Render of module $1 failed|rendering failed" \
+        grep -qE "(Render|Regeneration) of module $1 failed|rendering failed" \
             "$PLAIN_DIR/codeplain.$1.log" 2>/dev/null
     }
 
