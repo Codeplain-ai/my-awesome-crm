@@ -16,7 +16,7 @@ Use this to verify the workflow was followed — never as a substitute for it. R
 
 - [ ] Carried the confirmed feature-intent brief into scope and identified the likely target
   `.plain` file(s) without restarting intent discovery.
-- [ ] Read the target `.plain` file(s) and followed their `import`/`requires` chain before authoring.
+- [ ] Read the target `.plain` file(s) and followed their base module chain and the modules they import before authoring.
 - [ ] Picked the target module with a question only when genuinely ambiguous — otherwise started authoring immediately (no framing/scope/multi-part design questions here).
 
 ## Every loop iteration (Phase 2)
@@ -35,4 +35,4 @@ Use this to verify the workflow was followed — never as a substitute for it. R
 - [ ] Read the modified `.plain` file(s) in full.
 - [ ] Verified: concepts defined before use, no cycles, chronological ordering correct end-to-end, functional specs language-agnostic, every external interface explicit (endpoints, methods, CLI args, formats), every new or changed functionality's test plain file in step with its spec.
 - [ ] Presented the final diff and got the user's approval (change requests dropped back into the one-question loop, not a restart).
-- [ ] Ran `plain-healthcheck`; worked its numbered list to `PASS` (fixing only `.plain`/`config.yaml`/scripts — never generated code) before declaring the feature ready and reminding the user to re-render `<module>.plain`.
+- [ ] Ran `plain-healthcheck`; worked its numbered list to `PASS` (fixing only `.plain`/`config.yaml`/scripts — never generated code) before declaring the feature ready and reminding the user to regenerate `<module>.plain`.

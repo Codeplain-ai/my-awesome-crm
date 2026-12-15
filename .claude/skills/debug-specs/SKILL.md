@@ -30,7 +30,7 @@ Generated code in `plain_modules/<module>/code/` and `plain_modules/<module>/tes
 
 ## Phase 1 — Understand the Context
 
-1. **Read the `.plain` file(s)** for the module — frontmatter, definitions, implementation reqs, test reqs, and all functional specs. Also read `import` and `requires` chains, and the module's test plain files.
+1. **Read the `.plain` file(s)** for the module — frontmatter, definitions, implementation reqs, test reqs, and all functional specs. Also read its base module chain and the modules it imports, and the module's test plain files.
 2. **Read the user's observation carefully.** Rephrase it back to confirm understanding. Identify:
    - What is the expected behavior?
    - What is the actual behavior?
@@ -122,7 +122,7 @@ Apply the fix based on the diagnosed root cause. Use the appropriate skill:
    - What the generated code was doing (the symptom in code)
    - Which spec(s) caused the issue (the root cause)
    - What was changed in the specs (the fix)
-   - What to expect after re-rendering
+   - What to expect after regenerating
 3. **If uncertain**, present the diagnosis and proposed fix to the user for confirmation before making changes. Some bugs have multiple possible causes — when in doubt, explain the options and let the user decide.
 
 ## Debugging Strategies
