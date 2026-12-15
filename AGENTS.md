@@ -38,6 +38,7 @@ Do **not** invoke any of the following skills in this project:
 - `/add-test-requirement`
 - `/add-implementation-requirement`
 - `/add-concept`
+- `/check-rs-toolkit-version`
 
 **When building a new integration, always run `/plain-healthcheck` at the end.**
 
