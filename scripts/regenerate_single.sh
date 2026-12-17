@@ -46,7 +46,7 @@ cd "$PLAIN_DIR" || exit 69
 echo "Rendering $SPEC (log: plain/$LOG)"
 codeplain --exit-when-done "$SPEC" --log-file-name "$LOG"
 
-if ! grep -qE "Render of module $MODULE completed successfully|rendering succeeded|rendering complete" "$LOG" 2>/dev/null; then
+if ! grep -qE "(Render|Regeneration) of module $MODULE completed successfully|rendering succeeded|rendering complete" "$LOG" 2>/dev/null; then
     echo "Error: render of $MODULE failed (no success banner in plain/$LOG) - not deploying." >&2
     exit 1
 fi

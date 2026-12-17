@@ -1,5 +1,5 @@
 #!/bin/bash
-# Regenerate the code of four integrations - hubspot, dynamics, salesforce and
+# Regenerate the code of four integrations - hubspot, pipedrive, salesforce and
 # attio - side by side, then deploy and run.
 #
 #   1. Starts from a clean slate: removes each module's build folder
@@ -35,7 +35,7 @@
 
 set -u
 
-MODULES=(hubspot dynamics salesforce attio)
+MODULES=(hubspot pipedrive salesforce attio)
 SESSION="regenerate-integrations"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -50,11 +50,11 @@ if [ "${1:-}" = "--after-renders" ]; then
     RENDERED=("$@")
 
     succeeded() {
-        grep -qE "Render of module $1 completed successfully|rendering succeeded|rendering complete" \
+        grep -qE "(Render|Regeneration) of module $1 completed successfully|rendering succeeded|rendering complete" \
             "$PLAIN_DIR/codeplain.$1.log" 2>/dev/null
     }
     failed() {
-        grep -qE "Render of module $1 failed|rendering failed" \
+        grep -qE "(Render|Regeneration) of module $1 failed|rendering failed" \
             "$PLAIN_DIR/codeplain.$1.log" 2>/dev/null
     }
 

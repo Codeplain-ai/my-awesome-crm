@@ -38,6 +38,7 @@ Do **not** invoke any of the following skills in this project:
 - `/add-test-requirement`
 - `/add-implementation-requirement`
 - `/add-concept`
+- `/check-rs-toolkit-version`
 
 **When building a new integration, always run `/plain-healthcheck` at the end.**
 
@@ -64,7 +65,7 @@ salesforce frontmatter exactly. Template:
 
 ```yaml
 ---
-import:
+imports:
   - crm_common
   - integration_testing
 description: "<Provider> Integration plug-in for the CRM backend."

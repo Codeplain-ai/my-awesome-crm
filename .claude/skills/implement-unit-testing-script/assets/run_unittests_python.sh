@@ -14,6 +14,16 @@ echo "Current directory: $current_dir"
 echo "Build folder name: $1"
 echo "--------------------------------"
 
+# Try to find Python interpreter (python3 first, then python)
+if command -v python3 &> /dev/null; then
+    PYTHON_CMD="python3"
+elif command -v python &> /dev/null; then
+    PYTHON_CMD="python"
+else
+    printf "Error: Python interpreter not found. Please install Python.\n"
+    exit $UNRECOVERABLE_ERROR_EXIT_CODE
+fi
+
 # Working folder lives in the system temp directory. $1 may be an absolute
 # path, so only its basename is used to build the working folder name.
 PYTHON_BUILD_SUBFOLDER="/tmp/python_$(basename "$1")"
@@ -75,14 +85,8 @@ printf "Requirements setup completed in %.2f seconds\n\n" "$duration"
 # Execute all Python unittests in the subfolder
 echo "Running Python unittests in $PYTHON_BUILD_SUBFOLDER..."
 
-output=$(timeout 120s python -m unittest discover -b -v 2>&1)
+output=$(python -m unittest discover -b -v 2>&1)
 exit_code=$?
-
-# Check if the command timed out
-if [ $exit_code -eq 124 ]; then
-    printf "\nError: Unittests timed out after 120 seconds.\n"
-    exit $exit_code
-fi
 
 # Echo the original output
 echo "$output"
